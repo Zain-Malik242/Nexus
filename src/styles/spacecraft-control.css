@@ -1,0 +1,892 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --sc-bg: #050914;
+  --sc-panel: #0b1424;
+  --sc-border: rgba(111, 177, 224, 0.15);
+  --sc-cyan: #55dfff;
+  --sc-text: #eaf5ff;
+  --sc-muted: #75869d;
+}
+
+.spacecraft-page {
+  min-height: 100vh;
+  padding: 25px 4%;
+  color: var(--sc-text);
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(16, 56, 94, 0.16), transparent 60%),
+    var(--sc-bg);
+  font-family: 'Inter', sans-serif;
+}
+
+.spacecraft-page * {
+  box-sizing: border-box;
+}
+
+.spacecraft-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--sc-border);
+}
+
+.spacecraft-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.spacecraft-brand-icon,
+.sc-control-icon,
+.sc-fleet-icon,
+.status-item-icon {
+  display: grid;
+  place-items: center;
+  color: var(--sc-cyan);
+  border: 1px solid rgba(85, 223, 255, 0.25);
+  background: rgba(85, 223, 255, 0.07);
+  border-radius: 10px;
+}
+
+.spacecraft-brand-icon {
+  width: 46px;
+  height: 46px;
+}
+
+.spacecraft-brand h1 {
+  font: 700 19px 'Orbitron', sans-serif;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.spacecraft-brand h1 span,
+.sc-heading h2 span {
+  color: var(--sc-cyan);
+}
+
+.spacecraft-brand p {
+  margin: 5px 0 0;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  color: var(--sc-muted);
+}
+
+.spacecraft-header-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #a8bad0;
+  font: 10px 'Orbitron', sans-serif;
+  letter-spacing: 1px;
+}
+
+.sc-live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #54e8a5;
+  box-shadow: 0 0 10px #54e8a5;
+}
+
+.sc-header-divider {
+  width: 1px;
+  height: 17px;
+  background: var(--sc-border);
+}
+
+.sc-back-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--sc-border);
+  border-radius: 8px;
+  color: var(--sc-text);
+  background: rgba(255,255,255,0.03);
+  cursor: pointer;
+  font: 600 10px 'Orbitron', sans-serif;
+}
+
+.sc-back-button:hover {
+  color: var(--sc-cyan);
+  border-color: var(--sc-cyan);
+}
+
+.sc-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 35px 0 25px;
+}
+
+.sc-eyebrow,
+.sc-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--sc-cyan);
+  font: 500 10px 'Orbitron', sans-serif;
+  letter-spacing: 1.5px;
+}
+
+.sc-heading h2 {
+  margin: 12px 0 8px;
+  font: 700 clamp(27px, 4vw, 39px) 'Orbitron', sans-serif;
+}
+
+.sc-heading p {
+  margin: 0;
+  color: var(--sc-muted);
+  font-size: 13px;
+}
+
+.sc-heading-status {
+  text-align: right;
+}
+
+.sc-heading-status span,
+.sc-heading-status strong {
+  display: block;
+}
+
+.sc-heading-status span {
+  color: var(--sc-muted);
+  font-size: 9px;
+  margin-bottom: 8px;
+}
+
+.sc-heading-status strong {
+  color: var(--sc-cyan);
+  font: 600 11px 'Orbitron', sans-serif;
+}
+
+.sc-selector-panel,
+.sc-panel,
+.sc-system-card,
+.sc-status-strip,
+.sc-notification {
+  border: 1px solid var(--sc-border);
+  border-radius: 12px;
+  background: rgba(11, 20, 36, 0.85);
+}
+
+.sc-selector-panel {
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.sc-section-heading,
+.sc-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.sc-section-heading {
+  margin-bottom: 17px;
+}
+
+.sc-section-heading > svg,
+.sc-panel-heading > svg {
+  color: var(--sc-cyan);
+}
+
+.sc-section-heading h3,
+.sc-panel-heading h3 {
+  margin: 7px 0 0;
+  font: 600 14px 'Orbitron', sans-serif;
+}
+
+.sc-fleet-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.sc-fleet-item {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 14px;
+  border: 1px solid var(--sc-border);
+  border-radius: 9px;
+  background: rgba(255,255,255,0.02);
+  color: var(--sc-text);
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.sc-fleet-item:hover,
+.sc-fleet-item.selected {
+  border-color: rgba(85, 223, 255, 0.45);
+  background: rgba(85, 223, 255, 0.07);
+}
+
+.sc-fleet-icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+}
+
+.sc-fleet-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.sc-fleet-info strong,
+.sc-fleet-info span {
+  display: block;
+}
+
+.sc-fleet-info strong {
+  font-size: 10px;
+  margin-bottom: 6px;
+}
+
+.sc-fleet-info span {
+  font-size: 9px;
+  color: var(--sc-muted);
+}
+
+.sc-fleet-status {
+  font-size: 8px;
+  white-space: nowrap;
+}
+
+.sc-fleet-status.operational {
+  color: #54e8a5;
+}
+
+.sc-fleet-status.standby {
+  color: #eab66c;
+}
+
+.sc-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.8fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.sc-panel {
+  min-width: 0;
+  padding: 20px;
+}
+
+.sc-panel-heading {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--sc-border);
+}
+
+.sc-operational-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #54e8a5;
+  font: 9px 'Orbitron', sans-serif;
+}
+
+.sc-spacecraft-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 300px;
+  margin-top: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(85, 223, 255, 0.1);
+  border-radius: 9px;
+  background:
+    radial-gradient(circle, rgba(24, 93, 142, 0.24), transparent 58%),
+    #060d19;
+}
+
+.sc-visual-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(85, 223, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(85, 223, 255, 0.05) 1px, transparent 1px);
+  background-size: 35px 35px;
+  mask-image: linear-gradient(transparent, black, transparent);
+}
+
+.sc-radar-ring {
+  position: absolute;
+  border: 1px solid rgba(85, 223, 255, 0.15);
+  border-radius: 50%;
+}
+
+.ring-one {
+  width: 160px;
+  height: 160px;
+}
+
+.ring-two {
+  width: 230px;
+  height: 230px;
+}
+
+.ring-three {
+  width: 290px;
+  height: 290px;
+}
+
+.sc-ship {
+  position: relative;
+  z-index: 2;
+  width: 130px;
+  height: 105px;
+  transform: rotate(-25deg);
+  filter: drop-shadow(0 0 15px rgba(85, 223, 255, 0.35));
+  animation: sc-float 4s ease-in-out infinite;
+}
+
+.sc-ship-body {
+  position: absolute;
+  left: 49px;
+  top: 4px;
+  width: 32px;
+  height: 96px;
+  background: linear-gradient(90deg, #7695ae, #e0f5ff, #5d7994);
+  clip-path: polygon(50% 0, 100% 75%, 50% 100%, 0 75%);
+  border-radius: 50%;
+}
+
+.sc-ship-wing {
+  position: absolute;
+  top: 42px;
+  width: 58px;
+  height: 47px;
+  background: linear-gradient(135deg, #356b91, #a8d5e7);
+  border: 1px solid #55dfff;
+}
+
+.left-wing {
+  left: 0;
+  clip-path: polygon(100% 0, 100% 100%, 0 85%, 25% 35%);
+}
+
+.right-wing {
+  right: 0;
+  clip-path: polygon(0 0, 75% 35%, 100% 85%, 0 100%);
+}
+
+.sc-ship-engine {
+  position: absolute;
+  width: 15px;
+  height: 12px;
+  left: 57px;
+  bottom: 0;
+  border-radius: 50%;
+  background: #57eaff;
+}
+
+.sc-engine-flame {
+  display: none;
+  position: absolute;
+  width: 13px;
+  height: 48px;
+  left: 58px;
+  bottom: -44px;
+  background: linear-gradient(#55dfff, transparent);
+  filter: blur(5px);
+}
+
+.sc-ship.engine-on .sc-engine-flame {
+  display: block;
+  animation: sc-flame 0.4s ease-in-out infinite alternate;
+}
+
+@keyframes sc-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -12px; }
+}
+
+@keyframes sc-flame {
+  from { opacity: 0.5; transform: scaleY(0.7); }
+  to { opacity: 1; transform: scaleY(1.2); }
+}
+
+.sc-visual-caption,
+.sc-visual-coordinates {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sc-visual-caption {
+  top: 16px;
+  left: 17px;
+}
+
+.sc-visual-coordinates {
+  right: 17px;
+  bottom: 16px;
+  text-align: right;
+}
+
+.sc-visual-caption span,
+.sc-visual-coordinates span {
+  color: var(--sc-muted);
+  font-size: 8px;
+}
+
+.sc-visual-caption strong,
+.sc-visual-coordinates strong {
+  color: var(--sc-cyan);
+  font: 10px 'Orbitron', sans-serif;
+}
+
+.sc-vessel-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding-top: 17px;
+}
+
+.sc-vessel-details span,
+.sc-vessel-details strong {
+  display: block;
+}
+
+.sc-vessel-details span {
+  font-size: 8px;
+  color: var(--sc-muted);
+  margin-bottom: 7px;
+}
+
+.sc-vessel-details strong {
+  font-size: 10px;
+  color: #d8eaff;
+}
+
+.sc-telemetry-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 22px 0;
+}
+
+.telemetry-bar-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
+.telemetry-bar-heading span {
+  color: #9aacc1;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+}
+
+.telemetry-bar-heading strong {
+  color: var(--sc-cyan);
+  font-size: 10px;
+}
+
+.telemetry-track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #1b2a3e;
+}
+
+.telemetry-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #2485c7, #55dfff);
+  box-shadow: 0 0 10px rgba(85, 223, 255, 0.35);
+  transition: width 0.3s;
+}
+
+.sc-telemetry-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-top: 15px;
+  border-top: 1px solid var(--sc-border);
+  color: var(--sc-muted);
+  font-size: 9px;
+}
+
+.sc-reset-button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border: 1px solid var(--sc-border);
+  border-radius: 7px;
+  color: var(--sc-cyan);
+  background: transparent;
+  cursor: pointer;
+  font: 9px 'Orbitron', sans-serif;
+}
+
+.sc-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding-top: 18px;
+}
+
+.sc-control-box {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid var(--sc-border);
+  border-radius: 9px;
+  background: rgba(255,255,255,0.02);
+}
+
+.sc-control-icon {
+  width: 38px;
+  height: 38px;
+  margin-bottom: 14px;
+}
+
+.sc-control-box > span {
+  display: block;
+  color: var(--sc-muted);
+  font-size: 8px;
+  letter-spacing: 0.8px;
+}
+
+.sc-control-box > strong {
+  display: block;
+  margin: 9px 0 15px;
+  color: var(--sc-cyan);
+  font: 600 12px 'Orbitron', sans-serif;
+}
+
+.sc-action-button {
+  width: 100%;
+  padding: 10px 5px;
+  border: 1px solid;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  font: 9px 'Orbitron', sans-serif;
+}
+
+.sc-action-button.danger {
+  color: #ff8282;
+  border-color: rgba(255, 130, 130, 0.35);
+  background: rgba(255, 130, 130, 0.06);
+}
+
+.sc-action-button.success {
+  color: #54e8a5;
+  border-color: rgba(84, 232, 165, 0.35);
+  background: rgba(84, 232, 165, 0.06);
+}
+
+.sc-mode-buttons {
+  display: flex;
+  gap: 5px;
+}
+
+.sc-mode-buttons button {
+  flex: 1;
+  padding: 9px 4px;
+  border: 1px solid var(--sc-border);
+  border-radius: 5px;
+  color: var(--sc-muted);
+  background: transparent;
+  cursor: pointer;
+  font: 9px 'Orbitron', sans-serif;
+}
+
+.sc-mode-buttons button.active {
+  color: var(--sc-cyan);
+  border-color: var(--sc-cyan);
+  background: rgba(85, 223, 255, 0.08);
+}
+
+.sc-power-box input {
+  width: 100%;
+  accent-color: var(--sc-cyan);
+  cursor: pointer;
+}
+
+.sc-power-labels {
+  display: flex;
+  justify-content: space-between;
+  color: var(--sc-muted);
+  font-size: 8px;
+  margin-top: 8px;
+}
+
+.sc-systems-section {
+  margin-top: 25px;
+}
+
+.sc-system-count {
+  color: #54e8a5;
+  font: 10px 'Orbitron', sans-serif;
+}
+
+.sc-systems-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.system-card {
+  padding: 16px;
+  min-width: 0;
+  transition: 0.2s;
+}
+
+.system-card:hover {
+  border-color: rgba(85, 223, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+.system-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.system-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  color: var(--sc-cyan);
+  border: 1px solid rgba(85, 223, 255, 0.2);
+  background: rgba(85, 223, 255, 0.07);
+  border-radius: 9px;
+}
+
+.system-status {
+  font: 9px 'Orbitron', sans-serif;
+}
+
+.system-status.online {
+  color: #54e8a5;
+}
+
+.system-status.offline {
+  color: #ff8282;
+}
+
+.system-card h4 {
+  margin: 15px 0 6px;
+  font-size: 12px;
+}
+
+.system-card p {
+  min-height: 30px;
+  margin: 0 0 13px;
+  color: var(--sc-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.system-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  padding: 9px;
+  border: 1px solid var(--sc-border);
+  border-radius: 6px;
+  background: transparent;
+  color: #aabbd0;
+  cursor: pointer;
+  font-size: 9px;
+}
+
+.system-toggle.enabled {
+  color: var(--sc-cyan);
+  border-color: rgba(85, 223, 255, 0.25);
+  background: rgba(85, 223, 255, 0.05);
+}
+
+.sc-status-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 16px;
+  margin-top: 20px;
+}
+
+.spacecraft-status-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.status-item-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.spacecraft-status-item span,
+.spacecraft-status-item strong {
+  display: block;
+}
+
+.spacecraft-status-item span {
+  color: var(--sc-muted);
+  font-size: 8px;
+  margin-bottom: 6px;
+}
+
+.spacecraft-status-item strong {
+  color: #cceeff;
+  font: 10px 'Orbitron', sans-serif;
+}
+
+.sc-notification {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  margin-top: 15px;
+  color: #a8bad0;
+  font-size: 11px;
+}
+
+.sc-notification-icon {
+  color: var(--sc-cyan);
+}
+
+.sc-notification-tag {
+  margin-left: auto;
+  color: var(--sc-muted);
+  font: 8px 'Orbitron', sans-serif;
+}
+
+.sc-footer {
+  padding: 24px 0 5px;
+  text-align: center;
+  color: #52657c;
+  font-size: 9px;
+  letter-spacing: 1.4px;
+}
+
+.sc-footer span {
+  padding: 0 7px;
+  color: var(--sc-cyan);
+}
+
+/* Tablet */
+@media (max-width: 1050px) {
+  .sc-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sc-controls-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sc-fleet-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+  .spacecraft-page {
+    padding: 16px 12px;
+  }
+
+  .spacecraft-header {
+    flex-wrap: wrap;
+  }
+
+  .spacecraft-brand h1 {
+    font-size: 16px;
+  }
+
+  .spacecraft-brand p {
+    font-size: 7px;
+  }
+
+  .spacecraft-header-status {
+    order: 3;
+    width: 100%;
+    font-size: 8px;
+  }
+
+  .sc-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sc-heading-status {
+    text-align: left;
+  }
+
+  .sc-selector-panel,
+  .sc-panel {
+    padding: 14px;
+  }
+
+  .sc-spacecraft-visual {
+    height: 260px;
+  }
+
+  .sc-vessel-details {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .sc-controls-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sc-systems-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sc-status-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sc-notification {
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+
+  .sc-notification-tag {
+    display: none;
+  }
+
+  .sc-reset-button {
+    font-size: 7px;
+    padding: 8px;
+  }
+
+  .sc-footer {
+    font-size: 7px;
+    line-height: 1.8;
+  }
+}
+
+@media (max-width: 380px) {
+  .sc-controls-grid,
+  .sc-systems-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sc-status-strip {
+    grid-template-columns: 1fr;
+  }
+}

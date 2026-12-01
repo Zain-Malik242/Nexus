@@ -1,0 +1,40 @@
+.nexus-app-shell { min-height: 100vh; background: #070d18; }
+.nexus-navigation {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 43px;
+  padding: 0 22px;
+  color: #9ab5d2;
+  background: #080f1c;
+  border-bottom: 1px solid rgba(89, 128, 166, .2);
+  font: 600 10px/1.2 'Segoe UI', sans-serif;
+  letter-spacing: .04em;
+}
+.nexus-navigation-brand, .nexus-navigation-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nexus-navigation-brand { color: #e7f5ff; font-size: 11px; letter-spacing: .12em; }
+.nexus-navigation-brand svg { color: #42d7ff; }
+.nexus-navigation-links { display: flex; align-items: center; gap: 5px; overflow-x: auto; scrollbar-width: thin; }
+.nexus-navigation-links a { padding: 7px 9px; border: 1px solid transparent; border-radius: 6px; transition: .18s ease; }
+.nexus-navigation-links a:hover, .nexus-navigation-links a.active { color: #61ddff; background: rgba(45, 178, 225, .1); border-color: rgba(71, 199, 235, .2); }
+.nexus-navigation-links a.active { box-shadow: inset 0 -1px #39c9f3; }
+.nexus-toast { position: fixed; z-index: 1200; right: 22px; bottom: 22px; display: flex; align-items: center; gap: 18px; max-width: min(440px, calc(100vw - 32px)); padding: 13px 15px; color: #d8f4ff; background: #102238; border: 1px solid rgba(71, 199, 235, .35); border-radius: 8px; box-shadow: 0 12px 35px rgba(0,0,0,.35); font: 12px/1.5 'Segoe UI', sans-serif; }
+.nexus-toast button { padding: 0 4px; color: #62dfff; background: none; border: 0; font-size: 20px; cursor: pointer; }
+.nexus-not-found { display: grid; min-height: 65vh; place-content: center; justify-items: center; gap: 12px; color: #d9eaff; font-family: 'Segoe UI', sans-serif; }
+.nexus-not-found p { color: #8ca3bb; }
+.nexus-not-found button { padding: 10px 15px; color: #06121e; background: #54d5fa; border: 0; border-radius: 6px; cursor: pointer; }
+@media (max-width: 720px) {
+  .nexus-navigation { gap: 12px; padding: 0 12px; }
+  .nexus-navigation-links { gap: 2px; }
+  .nexus-navigation-links a { padding: 7px; }
+  .nexus-navigation-links a span { display: none; }
+}
